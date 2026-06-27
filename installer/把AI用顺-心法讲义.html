@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把 AI 用顺：从&quot;装好了不会用&quot;到&quot;用成习惯&quot;</title>
+<style>
+body {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #1a1a1a;
+}
+h1 { font-size: 1.8em; margin-top: 1.2em; margin-bottom: 0.4em; border-bottom: 2px solid #e8e8e8; padding-bottom: 0.3em; }
+h2 { font-size: 1.4em; margin-top: 1.4em; margin-bottom: 0.3em; }
+h3 { font-size: 1.15em; margin-top: 1.2em; margin-bottom: 0.2em; }
+h4, h5, h6 { font-size: 1.05em; margin-top: 1em; margin-bottom: 0.2em; }
+p { margin: 0.8em 0; }
+ul, ol { margin: 0.6em 0; padding-left: 1.8em; }
+li { margin: 0.3em 0; }
+blockquote {
+    margin: 1em 0; padding: 0.6em 1em;
+    border-left: 4px solid #4a90d9;
+    background: #f5f7fa; color: #333;
+}
+blockquote p { margin: 0; }
+pre {
+    background: #f0f2f5; padding: 1em 1.2em; border-radius: 6px;
+    overflow-x: auto; font-size: 0.9em; line-height: 1.6;
+}
+code { background: #f0f2f5; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+th { background: #f5f7fa; font-weight: 600; }
+tr:nth-child(even) td { background: #fafbfc; }
+hr { border: none; border-top: 1px solid #e8e8e8; margin: 2em 0; }
+a { color: #4a90d9; text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { color: #1a1a1a; }
+em { color: #555; }
+
+</style>
+</head>
+<body>
+<h1>把 AI 用顺：从"装好了不会用"到"用成习惯"</h1>
+<h3>一份给朋友的上手讲义（小白友好版 · 小富摸索）</h3>
+<blockquote>这不是官方教程。是我用 Claude Code / Codex / Cloud 这一年真金白银摸出来的一套用法。<br>你们机器都装好了，但"装好"和"用顺"差着十万八千里——差的就是这份东西。<br><br><strong>核心承诺</strong>：你<strong>不需要变成程序员</strong>，不需要记命令。最值钱的能力是"会指挥 AI"，而"怎么指挥"这件事，<strong>AI 自己能教你</strong>。<br><br><strong>怎么用这份材料</strong>：每一节 ≈ 一页 PPT，可以一次看一节，不用一口气读完。</blockquote>
+<hr>
+<h2>一句话主线</h2>
+<blockquote><strong>别把 AI 当搜索框，把它当一个需要你"带"的聪明实习生兼一套要"养"的系统。</strong><br>你越会带、越会养，它越好用。</blockquote>
+<hr>
+<h2>目录</h2>
+<table>
+<thead><tr>
+<th>部分</th>
+<th>讲什么</th>
+<th>难度</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>Part 0</strong></td>
+<td>先破除恐惧：不懂就问 AI（最重要的定心丸）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>Part 1</strong></td>
+<td>怎么开始用（说人话就行，别怕命令行）</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>Part 2</strong></td>
+<td>心智转变——这是分水岭</td>
+<td>🟢</td>
+</tr>
+<tr>
+<td><strong>Part 3</strong></td>
+<td>分层思维：大事拆小、大模型配小模型</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><strong>Part 4</strong></td>
+<td>多终端 + 接力：让 AI 持续不变笨 ★</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><strong>Part 5</strong></td>
+<td>给 AI 定规矩 + 给它记忆</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><strong>Part 6</strong></td>
+<td>技能(Skill)：找现成的 + 让 AI 帮你改</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><strong>Part 7</strong></td>
+<td>进阶省钱（用量大了再看）</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td><strong>Part 8</strong></td>
+<td>你的上手路线图 + 一页总纲</td>
+<td>🟢</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 0 · 先破除恐惧</h1>
+<h2>0.1 你不需要懂技术</h2>
+<ul>
+<li>不需要会编程。</li>
+<li>不需要记命令。</li>
+<li>不需要提前搞懂任何名词。</li>
+</ul>
+<p>
+<strong>你只需要会一件事：把"想要什么"说清楚。</strong> 剩下的，AI 来。
+</p>
+<hr>
+<h2>0.2 万能钥匙：不懂就问 AI（让 AI 用 AI）★★★</h2>
+<p>
+<strong>这是整份讲义最重要的一条。</strong> 你遇到的任何卡壳，答案都是同一句：<strong>问 AI。</strong>
+</p>
+<ul>
+<li>看到一个报错、一个看不懂的词 → 直接把它<strong>复制/截图</strong>丢给 AI："这是什么意思？我该怎么办？"</li>
+<li>不知道怎么开口让 AI 干活 → 让 AI <strong>先帮你写指令</strong>："我想让你做 X，帮我写一段清楚的指令，然后我再用它。"</li>
+<li>一个大事不知从哪下手 → "帮我把这件事拆成几步，我一步步来。"</li>
+<li>想用好它但没头绪 → 直接问："我是新手，想用好你，你建议我怎么做？"</li>
+</ul>
+<hr>
+<h2>0.3 价值主张</h2>
+<table>
+<thead><tr>
+<th>新手这样用</th>
+<th>用顺的人这样用</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>当搜索引擎，问一句答一句</td>
+<td>当助手，把一件事完整交给它做</td>
+</tr>
+<tr>
+<td>每次从零开始，它啥都不记得</td>
+<td>它记得你是谁、记得上次做到哪</td>
+</tr>
+<tr>
+<td>自己埋头硬扛</td>
+<td>不会就问 AI，让 AI 教自己</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Part 1 · 怎么开始用</h1>
+<h2>1.1 三种形态，挑你最不怕的那个</h2>
+<table>
+<thead><tr>
+<th>形态</th>
+<th>长什么样</th>
+<th>适合</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>网页版</strong>（claude.ai）</td>
+<td>像微信聊天，打字就行</td>
+<td><strong>小白首选，零门槛</strong></td>
+</tr>
+<tr>
+<td><strong>桌面 App</strong></td>
+<td>一个软件窗口</td>
+<td>不爱开网页的</td>
+</tr>
+<tr>
+<td><strong>命令行</strong>（终端里的 <code>claude</code>）</td>
+<td>黑底白字</td>
+<td>干活最强，但<strong>看着吓人</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>1.2 关于命令行：装一次的痛，别怕</h2>
+<p>
+命令行版（Claude Code）确实要在终端里装，会敲几行"咒语"。给朋友三句话定心：
+</p>
+<ol>
+<li><strong>装是一次性的</strong>，装好以后日常根本不碰这些。</li>
+<li><strong>敲咒语遇到红字报错？</strong> 不用慌——<strong>截图丢给 AI 问怎么办</strong>（见 0.2）。</li>
+<li><strong>实在不行</strong>，让我（小富）帮你装，10 分钟搞定。</li>
+</ol>
+<blockquote>安装命令我放在<strong>附录</strong>了，不在这里吓人。装好之后，日常就是"打开 → 说人话"。</blockquote>
+<hr>
+<h2>1.3 怎么跟它说话：人话就行</h2>
+<p>
+<strong>口诀：要它干什么 + 给它看什么 + 想要什么结果。</strong>
+</p>
+<p>
+✅ 好例子：
+</p>
+<ul>
+<li>"把这份 PDF 翻译成中文，专业术语保留英文。"</li>
+<li>"看一下这张表（截图），帮我算出每个月的总额。"</li>
+<li>"帮我写一封请假邮件，理由是家里有事，语气客气点。"</li>
+</ul>
+<p>
+❌ 不好的：
+</p>
+<ul>
+<li>"帮我"——没说干嘛，它只能反问。</li>
+<li>"改一下这个"——它不知道改哪、改成啥。</li>
+</ul>
+<hr>
+<h1>Part 2 · 心智转变（分水岭）</h1>
+<h2>2.1 把它当实习生，不当搜索框</h2>
+<table>
+<thead><tr>
+<th>搜索框思维（错）</th>
+<th>实习生思维（对）</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>输入关键词，要一个答案</td>
+<td>交代一个任务，要一个成果</td>
+</tr>
+<tr>
+<td>它不懂我，我也不解释</td>
+<td>给它背景、给它材料、给它标准</td>
+</tr>
+<tr>
+<td>答得不好就骂它笨</td>
+<td>像带新人一样，告诉它哪不对、该咋改</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2.2 三句话心法（背下来）</h2>
+<ol>
+<li><strong>当实习生，不当搜索框</strong>——交代清楚，它才好用。</li>
+<li><strong>垃圾进垃圾出</strong>——你给的越清楚（背景、文件、截图、例子），它干得越好。</li>
+<li><strong>不会就问 AI</strong>——卡在哪，就把哪丢给它问。</li>
+</ol>
+<hr>
+<h2>2.3 AI 的天花板是你的认知——但别用认知框死它</h2>
+<p>
+<strong>AI 的定位</strong>：它主要是给<strong>业内专家 / 业务能手</strong>当"提效放大器"的（在你内行的地方，让你快十倍、产出更高）；同时也能帮<strong>外行拓展知识、入门学习</strong>。两种用法都对。
+</p>
+<p>
+<strong>一句扎心的话：你有多强，AI 就有多强。</strong> 它的产出有没有价值，最终卡在你<strong>判不判断得了好坏</strong>。所以"用好 AI"和"提升自己"其实是同一件事——它在你的认知基础上把你再抬高一截，但能抬多高，被你的认知封顶。
+</p>
+<p>
+<strong>反直觉的关键：别用现在的认知去给 AI 设限。</strong>
+</p>
+<ul>
+<li>❌ 别预先替它框死方案（"你就只能这么做"）= 把 AI 锁死在你现在的水平。</li>
+<li>✅ <strong>直接说你的目标和任务，让 AI 自己判断怎么做</strong>——给它空间，它常能带你到你想不到的地方。</li>
+</ul>
+<p>
+<strong>配一个安全阀：超出你认知的，小心求证。</strong> 当 AI 提出一个你拿不准、超出你能力范围的东西 → <strong>既不盲信、也不盲拒</strong> → 查一手来源 / 让另一个 AI 交叉核对 / 小步试一下看结果。求证能力是这套玩法的<strong>安全底座</strong>——不设限若没有求证兜底，就从"破认知"变成"被忽悠"。
+</p>
+<hr>
+<h1>Part 3 · 分层思维</h1>
+<blockquote>想让 AI 干大活又不出乱子，秘诀是<strong>分层</strong>：事分大小、模型分贵贱、上下文分干净。</blockquote>
+<h2>3.1 任务分层：大事拆小事</h2>
+<p>
+别让 AI 一口气干一件大事（比如"帮我做一整套财务分析"）。<strong>先拆成小步</strong>：
+</p>
+<blockquote>"这件事比较大，先帮我拆成几个小步骤，列出来。我们一步一步做。"</blockquote>
+<p>
+然后<strong>一步一步来</strong>，每步做完确认没问题再下一步。
+</p>
+<hr>
+<h2>3.2 模型分层：大 AI 配小 AI</h2>
+<p>
+不同模型有贵有便宜、有聪明有快。<strong>好钢用在刀刃上</strong>：
+</p>
+<table>
+<thead><tr>
+<th>用聪明的大模型</th>
+<th>用便宜的小模型</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>定方案、做规划、搭框架</td>
+<td>照着框架执行</td>
+</tr>
+<tr>
+<td>复杂判断、难题推理</td>
+<td>翻译、整理格式、批量重复</td>
+</tr>
+<tr>
+<td>写重要的终稿</td>
+<td>写草稿、改错别字</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3.3 上下文分层：一个对话只装一件事</h2>
+<p>
+AI 的"脑容量"（上下文）有限。一个对话里塞太多不相关的东西，它会<strong>变慢、变笨、串味</strong>。
+</p>
+<p>
+<strong>规矩</strong>：一个对话（一个终端窗口）<strong>只干一件事</strong>，干完就开新的。
+</p>
+<hr>
+<h1>Part 4 · 多终端 + 接力（让 AI 持续不变笨）★★★</h1>
+<h2>4.1 头号杀手：上下文臃肿</h2>
+<p>
+用着用着你会发现：聊久了的对话，AI 反应变慢、开始忘事、答非所问。
+</p>
+<p>
+<strong>原因</strong>：这个对话的"脑子"被塞满了，前面一堆无关内容在干扰它。
+</p>
+<hr>
+<h2>4.2 解法：接力赛跑</h2>
+<p>
+把一个大任务想象成<strong>接力赛</strong>——每一棒都换一个<strong>精神饱满的新人</strong>，但接力棒一直传下去：
+</p>
+<pre><code>大任务：写一份行业报告
+  ├─ 终端①：搜集资料        → 做完，记录&quot;资料在哪、要点是啥&quot; → 关掉
+  ├─ 终端②：列大纲          → 先读①的记录，做完，记录大纲     → 关掉
+  ├─ 终端③：写正文          → 先读②的记录，做完，记录进度     → 关掉
+  └─ 终端④：润色定稿        → 先读③的记录，收尾</code></pre>
+<p>
+<strong>要点</strong>：
+</p>
+<ul>
+<li><strong>一个终端只做大任务里的一个小步骤</strong>（脑子始终干净、不臃肿）。</li>
+<li>每步做完，把"做了啥、产出在哪、下一步干啥"<strong>记录下来</strong>（这就是接力棒）。</li>
+<li>开<strong>新终端</strong>接着干，让它<strong>先读上一步的记录</strong>，无缝接上。</li>
+</ul>
+<hr>
+<h2>4.3 接力棒怎么记：让 AI 帮你写记录</h2>
+<p>
+每做完一小步，跟 AI 说一句 <strong><code>/progress</code></strong>（或"记录进度"）：它会自动把这步干了什么、产出在哪、下一步该干啥整理记录好，存进当前目录的 <code>PROGRESS.md</code> 里。
+</p>
+<p>
+下一个终端打开，让它<strong>先读 PROGRESS.md</strong>，就能精准接上。
+</p>
+<hr>
+<h2>4.4 这套为什么强</h2>
+<ul>
+<li><strong>AI 永远不变笨</strong>：每个终端都轻装上阵，上下文干净。</li>
+<li><strong>任务不丢线</strong>：记录当接力棒，跨终端、跨天、甚至跨人都接得上。</li>
+<li><strong>可以并行</strong>：几个终端同时跑不同小任务，效率翻倍。</li>
+</ul>
+<hr>
+<h1>Part 5 · 给 AI 定规矩 + 给它记忆</h1>
+<h2>5.1 定规矩：写一次，永久生效</h2>
+<p>
+你有些偏好不想每次都重说（"用中文""结论先行""改我文件前先问我"）。把它们写进一个叫 <strong><code>CLAUDE.md</code></strong> 的文件，AI <strong>每次自动读</strong>。
+</p>
+<p>
+最省事的办法——<strong>让 AI 帮你写</strong>：
+</p>
+<blockquote>"帮我建一个 CLAUDE.md，记住：我是做 XX 的，默认中文回答，结论先行，改我文件前先告诉我改哪，不要拍马屁、有问题直说。"</blockquote>
+<hr>
+<h2>5.2 红线清单：必须先问我的事</h2>
+<p>
+写进规矩里，这几件事 AI <strong>不许自作主张，必须先问你</strong>：
+</p>
+<ol>
+<li>删文件 / 删资料</li>
+<li>改密码、密钥这类敏感配置</li>
+<li>把东西公开发出去（发布、上线）</li>
+<li>任何"撤不回来"的操作</li>
+</ol>
+<hr>
+<h2>5.3 给它记忆：越用越懂你</h2>
+<p>
+普通用法每个对话都是"一次性"的，关掉就忘。<strong>记忆</strong>让 AI 跨对话记得你和进度——这是"用着顺"的发动机。
+</p>
+<p>
+你<strong>唯一要做的事</strong>：碰到重要的，<strong>主动让它记</strong>。
+</p>
+<ul>
+<li>"记住：以后这类报告都要中英双版。"</li>
+<li>跟 AI 说「<strong>记住：xxx</strong>」，它会帮你存好，下次对话还记得。</li>
+</ul>
+<hr>
+<h1>Part 6 · 技能(Skill)：找现成的 + 让 AI 帮你改</h1>
+<h2>6.1 Skill 是什么</h2>
+<p>
+别人把某个专业活儿（做 PPT、处理 PDF、写公众号、查股票数据）<strong>封装成一个"技能包"</strong>，装上之后 AI 就会这项专业技能。网上能找到很多现成的。
+</p>
+<hr>
+<h2>6.2 现成的不一定合你的用</h2>
+<p>
+网上找的 skill，是按<strong>别人的需求</strong>做的，不一定贴合<strong>你的目标和工作方式</strong>。直接用可能"差点意思"。
+</p>
+<hr>
+<h2>6.3 不合用怎么办？让 AI 帮你改（又回到"让 AI 用 AI"）</h2>
+<blockquote>"这个技能不太符合我的需求，我想要的是 XX。你帮我看看它怎么改，改成适合我的。"</blockquote>
+<p>
+让 AI 读懂这个 skill、帮你<strong>改造适配</strong>。你不需要自己会写，<strong>让 AI 去解决这个问题</strong>。
+</p>
+<hr>
+<h1>Part 7 · 进阶省钱（用量大了再看）</h1>
+<h2>7.1 刚开始：成本几乎不用操心</h2>
+<p>
+你们刚上手，用量很小。官方订阅（Pro ~$20/月）或各家<strong>免费额度</strong>完全够，<strong>先别为成本焦虑</strong>。
+</p>
+<hr>
+<h2>7.2 重度使用后：看"有效费率"，不看标价</h2>
+<p>
+等你像我一样天天重度用（我曾经一天上亿 token），就值得优化了。核心一条：
+</p>
+<blockquote><strong>API 成本要看"有效费率"，不是看标价。</strong></blockquote>
+<p>
+靠<strong>缓存命中</strong>（系统每次开头那段固定内容被重复利用），单位成本能压到标价的 <strong>1/15 ~ 1/30</strong>。我自己的真实账单：有效费率低到 <strong>¥0.066~0.098 每百万 token</strong>——所以哪怕用量极大，单位成本也极低。
+</p>
+<hr>
+<h2>7.3 怎么省：CC Switch + 模型分档</h2>
+<ul>
+<li><strong>CC Switch</strong>：一个图形界面，把"官方账号""便宜的第三方模型"存成一张张卡，<strong>点一下就切</strong>，不用手动改配置。</li>
+<li><strong>模型分档</strong>（呼应 Part 3.2）：日常活儿自动走便宜模型，难活儿才上顶配。</li>
+</ul>
+<hr>
+<h1>Part 8 · 上手路线图</h1>
+<h2>8.1 分两步走，别贪多</h2>
+<p>
+<strong>第一周（先用起来，建立手感）</strong>
+</p>
+<ul>
+<li>[ ] 用<strong>网页版</strong>，随便交代几件真实的小事给它做</li>
+<li>[ ] 练"说人话三件套"：要它干什么 + 给它看什么 + 要什么结果</li>
+<li>[ ] 卡住了就<strong>问 AI</strong>，不自己硬扛</li>
+<li>[ ] 让 AI 帮你写一个 <code>CLAUDE.md</code>，记住你的偏好</li>
+</ul>
+<p>
+<strong>第二周（开始"带"和"养"）</strong>
+</p>
+<ul>
+<li>[ ] 大事先让 AI <strong>拆成小步</strong>，一步步做</li>
+<li>[ ] 试<strong>多终端接力</strong>：一终端一小步，做完 <code>/progress</code> 记录，新终端读 <code>PROGRESS.md</code> 接着干</li>
+<li>[ ] 重要的事<strong>主动让它记</strong></li>
+<li>[ ] 装一个 skill，不合用就<strong>让 AI 帮你改</strong></li>
+</ul>
+<p>
+<strong>用熟之后（找我）</strong>
+</p>
+<ul>
+<li>[ ] 接便宜模型省钱（CC Switch + 分档）</li>
+<li>[ ] 跨工具的自动记忆中枢</li>
+<li>[ ] 把规矩变成 AI 的"条件反射"（自动拦截危险操作）</li>
+</ul>
+<hr>
+<h2>8.2 一页总纲（贴屏幕上）</h2>
+<blockquote>1. <strong>不懂就问 AI</strong>——这是万能钥匙。<br>2. <strong>说人话</strong>：要它干什么 + 给它看什么 + 要什么结果。<br>3. <strong>当实习生，不当搜索框</strong>——交代清楚，给足材料。<br>4. <strong>大事拆小步</strong>，一步步来。<br>5. <strong>一个对话只干一件事</strong>，干完开新的。<br>6. <strong>多终端接力</strong>：做完 <code>/progress</code> 记录，新终端读 PROGRESS.md 接着干，AI 永不变笨。<br>7. <strong>给规矩</strong>（CLAUDE.md）+ <strong>给记忆</strong>（重要的主动记）。<br>8. <strong>大模型动脑，小模型出力。</strong><br>9. <strong>工具不趁手？让 AI 帮你改。</strong><br>10. <strong>说目标、不设限，让 AI 判断；超出你认知的，小心求证。</strong></blockquote>
+<p>
+<strong>最后一句万能话术</strong>：
+<blockquote>"我想做 XX，但不知道怎么开始。你先问我 3–5 个问题，再动手。"</blockquote>
+</p>
+<hr>
+<h2>附录 A · 安装命令（一次性，遇错截图问 AI）</h2>
+<pre><code class="language-bash"># Mac：
+# 1. 装 Claude Code
+curl -fsSL https://claude.ai/install.sh | bash
+# 2. 重开终端后启动
+mkdir -p ~/我的工作台 &amp;&amp; cd ~/我的工作台 &amp;&amp; claude</code></pre>
+<pre><code class="language-powershell"># Windows PowerShell：
+# 1. 装 Claude Code
+irm https://claude.ai/install.ps1 | iex
+# 2. 重开 PowerShell 后启动
+mkdir ~/我的工作台
+cd ~/我的工作台
+claude</code></pre>
+<blockquote>这份安装包里的 <code>install.command</code> / <code>安装-Windows.bat</code> 已经把上面的安装、DeepSeek 接入、心法和记忆系统都自动做了。这里的命令只是给想看底层原理的人。<br>任何红字报错，截图丢给 AI 或发我。</blockquote>
+<hr>
+<h2>附录 B · 几个有用的小开关（记不住没关系，问 AI）</h2>
+<table>
+<thead><tr>
+<th>输入</th>
+<th>作用</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>/progress</code>（或说"记录进度"）</td>
+<td>收尾整理，记录这步成果（接力用）</td>
+</tr>
+<tr>
+<td>「记住：xxx」</td>
+<td>让它长期记住一件事，下次对话还记得</td>
+</tr>
+<tr>
+<td><code>/init</code></td>
+<td>让它自动生成 CLAUDE.md</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>清空当前对话（换任务时用）</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>上下文太长时压缩一下，防变笨</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>看当前用的什么模型、接的哪个服务</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>它跑偏了，立刻打断</td>
+</tr>
+<tr>
+<td>直接粘贴截图</td>
+<td>让它"看见"图片/报错</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p>
+<em>本讲义基于小富 <code>~/AI</code> 工作区的真实规则与工作流整理。成本数据来自 DeepSeek 官方账单（有效费率口径，绝对月费随用量浮动）。</em>
+<br>
+<em>下一步：确认内容 → 我可生成 .pptx，或另出一版「一页纸 cheat sheet」。</em>
+</p>
+</body>
+</html>

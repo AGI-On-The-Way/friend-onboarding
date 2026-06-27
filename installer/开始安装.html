@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code + DeepSeek 安装</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f5f5; color: #1a1a1a; line-height: 1.7;
+  display: flex; justify-content: center; align-items: center; min-height: 100vh;
+}
+.card {
+  background: #fff; border-radius: 12px; padding: 40px 36px;
+  max-width: 560px; width: 100%; box-shadow: 0 2px 16px rgba(0,0,0,.08);
+}
+h1 { font-size: 1.6em; text-align: center; margin-bottom: 8px; }
+.sub { text-align: center; color: #888; margin-bottom: 28px; font-size: .95em; }
+.step { background: #f8f9fb; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+.step .num { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center;
+  background: #4a90d9; color: #fff; border-radius: 50%; font-size: .85em; margin-right: 8px; }
+.step .title { font-weight: 600; }
+.step .desc { margin-top: 6px; color: #555; font-size: .93em; }
+.step a { color: #4a90d9; }
+.os-detect { text-align: center; padding: 20px; margin: 20px 0; border-radius: 8px; background: #e8f4e8; }
+.os-detect .icon { font-size: 2em; }
+.os-detect .os-name { font-weight: 700; font-size: 1.1em; margin: 4px 0; }
+.os-detect .action { margin-top: 12px; }
+.file-badge { display: inline-block; background: #4a90d9; color: #fff; padding: 6px 16px;
+  border-radius: 6px; font-weight: 600; font-size: .95em; letter-spacing: .5px; }
+.unknown { background: #fff8e1; }
+.note { margin-top: 20px; padding: 12px 16px; background: #fff8e1; border-radius: 8px; font-size: .88em; color: #8a6d14; }
+.footer { text-align: center; color: #aaa; font-size: .82em; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🚀 装好你的 AI 助手</h1>
+<p class="sub">Claude Code + DeepSeek · 免会员 · 几分钟搞定</p>
+
+<div class="step">
+  <span class="num">1</span><span class="title">拿一个 DeepSeek Key</span>
+  <div class="desc">
+    浏览器打开 <a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a>，手机/微信登录 →
+    实名认证 → API Keys → 创建 → <strong>立刻复制那串 sk-... 存好</strong> →
+    充值 1-10 块（支付宝/微信）。<br>
+    ⚠️ Key 只显示一次，存好别发给别人。
+  </div>
+</div>
+
+<div class="step">
+  <span class="num">2</span><span class="title">运行安装脚本</span>
+  <div class="desc" style="margin-top:4px;">把 key 准备好，然后按下面对应你电脑的操作：</div>
+</div>
+
+<div class="os-detect" id="os-detect">
+  <div class="icon">🖥️</div>
+  <div class="os-name" id="os-name">检测中...</div>
+  <div class="action" id="os-action"></div>
+</div>
+
+<div class="step">
+  <span class="num">3</span><span class="title">粘贴 key，等它跑完</span>
+  <div class="desc">看到 <strong>"全部搞定"</strong> 就成功了。关掉窗口，重新打开终端/PowerShell，输入 <code>claude</code> 回车。</div>
+</div>
+
+<div class="step">
+  <span class="num">4</span><span class="title">验证 + 开始用</span>
+  <div class="desc">
+    进去后打 <code>/status</code>，看到 <code>api.deepseek.com/anthropic</code> 就接上了。<br>
+    然后打开 <code>~/.claude/CLAUDE.md</code>（Mac）或 <code>C:\Users\你的名\.claude\CLAUDE.md</code>（Win），把「关于我」改成你自己的。<br>
+    🎓 使用教程：双击 <strong>快速上手-3分钟.html</strong> 和 <strong>把AI用顺-心法讲义.html</strong>。
+  </div>
+</div>
+
+<div class="note">
+  ⚠️ <strong>安装前确认</strong>：Claude Code 会装到系统盘用户目录下，占用约 500MB–1GB。<br>
+  Windows 如果 C 盘快满了先清理一下。装完总共不到 2GB。
+</div>
+
+<div class="footer">
+  小富出品 · 持续更新 · 有问题直接找小富
+</div>
+</div>
+
+<script>
+(function() {
+  var ua = navigator.userAgent || '';
+  var plat = navigator.platform || '';
+  var isWin = /Win/i.test(plat) || /Windows/i.test(ua);
+  var isMac = /Mac/i.test(plat) || /Macintosh/i.test(ua);
+  var nameEl = document.getElementById('os-name');
+  var actionEl = document.getElementById('os-action');
+
+  if (isWin) {
+    nameEl.innerHTML = '🪟 你的电脑是 <strong>Windows</strong>';
+    actionEl.innerHTML =
+      '请双击 installer 文件夹里的<br><br>' +
+      '<span class="file-badge">安装-Windows.bat</span><br><br>' +
+      '（若杀毒软件拦截，先别硬点，截图问小富）';
+  } else if (isMac) {
+    nameEl.innerHTML = '🍎 你的电脑是 <strong>Mac</strong>';
+    actionEl.innerHTML =
+      '请双击 installer 文件夹里的<br><br>' +
+      '<span class="file-badge">install.command</span><br><br>' +
+      '（若提示"未验证的开发者"：右键点它 → 打开 → 再点打开）';
+  } else {
+    document.getElementById('os-detect').className = 'os-detect unknown';
+    nameEl.innerHTML = '无法自动识别你的系统';
+    actionEl.innerHTML =
+      '<strong>Mac</strong> → 双击 installer 文件夹里的 <code>install.command</code><br>' +
+      '<strong>Windows</strong> → 双击 installer 文件夹里的 <code>安装-Windows.bat</code>';
+  }
+})();
+</script>
+</body>
+</html>

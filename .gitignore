@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project-local Claude config (per-developer, not distributable)
+.claude/
+
+# Hermes runtime data (session artifacts, not distributable)
+.hermes/
+
+# Codex session transcripts (per-developer)
+.codex/
+
+# Build cache
+build/__pycache__/
+*.pyc
+
+# Speaker notes (小富个人备课笔记，不进仓库不发给朋友)
+installer/讲师笔记.md
