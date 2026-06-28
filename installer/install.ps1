@@ -11,12 +11,93 @@ Write-Host "   一键安装 Claude Code + DeepSeek"
 Write-Host "============================================"
 Write-Host ""
 
+function Ensure-LocalBinOnPath {
+    $localBin = "$env:USERPROFILE\.local\bin"
+    New-Item -ItemType Directory -Force -Path $localBin | Out-Null
+
+    $parts = @()
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    if ($userPath) {
+        $parts = $userPath -split ';' | Where-Object { $_ }
+    }
+    $already = $false
+    foreach ($p in $parts) {
+        if ($p.TrimEnd('\') -ieq $localBin.TrimEnd('\')) {
+            $already = $true
+            break
+        }
+    }
+    if (-not $already) {
+        $newPath = if ($userPath) { "$localBin;$userPath" } else { $localBin }
+        [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
+    }
+    if (-not (($env:Path -split ';') | Where-Object { $_.TrimEnd('\') -ieq $localBin.TrimEnd('\') })) {
+        $env:Path = "$localBin;$env:Path"
+    }
+}
+
+function Install-BundledClaude {
+    param([string]$TargetExe)
+
+    $cacheDir = Join-Path $PSScriptRoot "claude-code-cache"
+    if (-not (Test-Path $cacheDir)) { return $false }
+
+    $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+    $platform = switch ($arch) {
+        "X64" { "win32-x64" }
+        "Arm64" { "win32-arm64" }
+        default { "" }
+    }
+    if (-not $platform) {
+        Write-Host "      这个离线包暂不支持当前平台：Windows $arch"
+        return $false
+    }
+
+    $bundle = Get-ChildItem -Path $cacheDir -Filter "anthropic-ai-claude-code-$platform-*.tgz" -File -ErrorAction SilentlyContinue |
+        Sort-Object Name |
+        Select-Object -Last 1
+    if (-not $bundle) {
+        Write-Host "      包内没有当前平台的 Claude Code：$platform"
+        return $false
+    }
+    if (-not (Get-Command tar -ErrorAction SilentlyContinue)) {
+        Write-Host "      当前 Windows 没有 tar 命令，无法解压内置包。"
+        return $false
+    }
+
+    Write-Host "      发现内置 Claude Code：$($bundle.Name)"
+    $tmp = Join-Path $env:TEMP ("friend-onboarding-claude-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+    try {
+        tar -xzf $bundle.FullName -C $tmp
+        $sourceExe = Join-Path $tmp "package\claude.exe"
+        if (-not (Test-Path $sourceExe)) {
+            throw "内置包格式不对：找不到 package\claude.exe。"
+        }
+        Ensure-LocalBinOnPath
+        Copy-Item $sourceExe $TargetExe -Force
+        $version = try { & $TargetExe --version 2>$null } catch { "已安装" }
+        Write-Host "      已从内置包安装 Claude Code：$version"
+        return $true
+    } catch {
+        Write-Host "      内置 Claude Code 安装失败：$($_.Exception.Message)"
+        return $false
+    } finally {
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
 # --- 1. 装 Claude Code ---
 $claudeExe = "$env:USERPROFILE\.local\bin\claude.exe"
 if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path $claudeExe)) {
     Write-Host "[1/6] Claude Code 已安装，跳过"
+    Ensure-LocalBinOnPath
 } else {
-    Write-Host "[1/6] 正在安装 Claude Code（约 1 分钟）..."
+    Write-Host "[1/6] 正在安装 Claude Code..."
+    if (Install-BundledClaude -TargetExe $claudeExe) {
+        Write-Host "      使用内置离线包完成安装，不需要访问 claude.ai"
+    } else {
+        Write-Host "      包内没有可用离线包，改用官方在线安装（需要能访问 claude.ai）..."
     $installer = $null
     try {
         for ($attempt = 1; $attempt -le 3; $attempt++) {
@@ -43,6 +124,7 @@ if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path $claudeExe
         Write-Host ""
         Read-Host "按回车键关闭"
         exit 1
+    }
     }
 }
 Write-Host ""

@@ -14,6 +14,7 @@ cd "$(dirname "$0")"
 ZIP_NAME="claude-deepseek-installer.zip"
 INSTALLER_DIR="installer"
 MD2HTML="build/md2html.py"
+INCLUDE_CLAUDE_CACHE="${INCLUDE_CLAUDE_CACHE:-0}"
 
 # —— 需要转 html 的 md 文件（给人读的） ——
 MD_TO_HTML=(
@@ -124,6 +125,9 @@ with zipfile.ZipFile(zip_name, 'w', zipfile.ZIP_DEFLATED) as zf:
         # 跳过垃圾文件 + 讲师笔记（小富自用，不发给朋友）
         if f.name in ('.DS_Store', '讲师笔记.md') or f.name.startswith('._'):
             continue
+        # Claude Code 离线缓存很大，只有 build-offline.sh 显式打开时才打包。
+        if 'claude-code-cache' in f.parts and os.environ.get('INCLUDE_CLAUDE_CACHE', '0') != '1':
+            continue
         # 开始安装.html 放到 zip 根目录（朋友解压后第一眼看到）
         if f.name == '开始安装.html':
             arcname = '开始安装.html'
@@ -154,6 +158,11 @@ echo "=== 打包完成 ==="
 echo ""
 echo "交付物: $ZIP_NAME"
 echo "发给朋友: 解压后双击「开始安装.html」，自动识别 Mac/Windows"
+if [ "$INCLUDE_CLAUDE_CACHE" = "1" ]; then
+  echo "离线模式: 已包含 installer/claude-code-cache（优先包内安装 Claude Code）"
+else
+  echo "在线小包: 不包含 Claude Code 本体；需要离线大包请运行 bash build-offline.sh"
+fi
 echo ""
 echo "发布步骤:"
 echo "  1. 先看 PUBLISH.md（当前目录在 ~/AI monorepo 内，不要直接公开推整个 git root）"

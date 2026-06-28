@@ -59,7 +59,7 @@ em { color: #555; }
 <li><strong>不会打开 PowerShell 怎么办？</strong> Windows 点左下角开始菜单 → 直接打 <code>PowerShell</code> → 点 <strong>Windows PowerShell</strong>。看到窗口开头有 <code>PS C:\Users\...&gt;</code> 就对了。</li>
 <li><strong>默认有记忆上下文吗？</strong> 有。安装包会放好 <code>CLAUDE.md</code> 心法、<code>MEMORY.md</code> 记忆索引和自动注入 hook。但一开始记忆是空的；以后你对 AI 说「记住：xxx」，它才会写进记忆。</li>
 <li><strong>默认是 Flash 还是 Pro？</strong> 默认日常走 <strong>DeepSeek Flash</strong>（便宜）。你输入 <code>/model opus</code> 才切到 <strong>DeepSeek Pro</strong>（更强，适合难活/长文）。</li>
-<li><strong>网络不好怎么办？</strong> 这个包不内置 Claude Code，本体会从 <code>claude.ai</code> 官方下载。脚本会自动重试 3 次；还失败就换手机热点 / 换网络 / 开代理，确认浏览器能打开 <code>https://claude.ai</code> 后再双击。重复运行是安全的，已装好的部分会跳过。</li>
+<li><strong>网络不好怎么办？</strong> 找小富要离线大包。离线大包内置 Claude Code，安装时不需要访问 <code>claude.ai</code>；在线小包才会联网下载。</li>
 </ul>
 <hr>
 <h2>第一段：拿一个 DeepSeek Key（一次性）</h2>
@@ -114,7 +114,7 @@ em { color: #555; }
 </ul>
 <h2>如果安装失败</h2>
 <ul>
-<li>看到"下载失败 / 访问不了 claude.ai"：先别删文件。换手机热点 / 换网络 / 开代理，确认浏览器能打开 <strong>https://claude.ai</strong> 后，再双击一次。</li>
+<li>看到"下载失败 / 访问不了 claude.ai"：你拿到的是在线小包。先别删文件，找小富换离线大包；离线大包不需要访问 <code>claude.ai</code>。</li>
 <li>看到"不像 DeepSeek API Key"：回 DeepSeek 开放平台重新复制完整 <code>sk-...</code>。</li>
 <li>不确定别乱删：截图发小富，或把报错复制给 AI 问。</li>
 </ul>

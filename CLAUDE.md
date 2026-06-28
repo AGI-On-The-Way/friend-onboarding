@@ -41,13 +41,15 @@
 | 记忆 | 指针模式：AI 写独立文件 → 更新 MEMORY.md 索引 → SessionStart 注入 |
 | 接力 | `/progress` → 写 PROGRESS.md → 新对话读接着做 |
 | 更新 | 小富 git tag → GitHub Release → 朋友 Claude Code 自动提醒 |
+| 离线安装 | `build-offline.sh` 下载官方 npm 原生包到 `installer/claude-code-cache/`，脚本优先包内安装 |
 
 ## 关键技术事实
 
 - DeepSeek 接 Claude Code：`ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic`（末尾不加斜杠）+ `ANTHROPIC_AUTH_TOKEN=<key>` + 模型 env，写进 settings.json 的 `env` → **不登录、不需会员**。
 - 一键脚本默认模型：`ANTHROPIC_MODEL=deepseek-v4-flash`，sonnet/haiku/subagent 都走 flash；`/model opus` 走 `deepseek-v4-pro[1m]`。
 - 安装位置跟随用户目录：Mac `~/.local/bin/claude` + `~/.claude/`；Windows `%USERPROFILE%\.local\bin\claude.exe` + `%USERPROFILE%\.claude\`。Windows 通常是 C 盘，但如果用户目录迁到其他盘，会跟随 `%USERPROFILE%`。
-- Claude Code 本体不进 zip；安装时从 `claude.ai` 官方下载。Mac/Windows 一键脚本都对官方安装脚本下载做 3 次重试；重复运行安全，已装过会跳过。
+- 公开 GitHub 小包不进 Claude Code 本体；安装时从 `claude.ai` 官方下载并重试 3 次。给无代理朋友要用 `build-offline.sh` 生成的 `claude-deepseek-offline-installer.zip`，内置 Mac/Windows 官方 npm 原生包，脚本优先从包内 `claude-code-cache/` 安装。
+- `installer/claude-code-cache/` 和 `claude-deepseek-offline-installer.zip` 不进 git；Anthropic npm 包许可证为 all rights reserved，公共仓库只放离线安装机制和生成脚本。
 - 心法层 = `installer/claude-md-template.md`，脚本装到 `~/.claude/CLAUDE.md`。人读版讲义 = `installer/把AI用顺-心法讲义.html`（自包含 HTML，双击浏览器打开）。
 - Windows `.ps1` 写配置用 `[System.IO.File]::WriteAllText`（避免 PS 5.1 `Set-Content -Encoding UTF8` 的 BOM 坑）。
 - Windows `.bat` 必须 CRLF 行尾（`build.sh` 自动修复）。
@@ -57,6 +59,7 @@
 
 ```bash
 bash build.sh                    # 生成 claude-deepseek-installer.zip
+bash build-offline.sh            # 生成 claude-deepseek-offline-installer.zip（本地离线大包）
 ```
 
 `build.sh` 做：清理 → md→html 转换 → CRLF 修复 → 校验 → 打包。
@@ -64,7 +67,7 @@ bash build.sh                    # 生成 claude-deepseek-installer.zip
 
 当前公开仓库：`https://github.com/AGI-On-The-Way/friend-onboarding`。发布必须走 `~/Desktop/friend-onboarding-release` 干净导出目录，SSH remote 使用 `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git`，不要从 `/Users/Jerry/AI` monorepo 直接推公开 GitHub。
 
-当前最新版下载链接：`https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip`。Release 用于正式归档；没有 GitHub CLI/token 时，Release 附件需要网页手动上传。
+当前在线小包下载链接：`https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip`。给朋友优先发本地 `claude-deepseek-offline-installer.zip`；Release 用于正式归档，没有 GitHub CLI/token 时附件需要网页手动上传。
 
 ## 红线
 

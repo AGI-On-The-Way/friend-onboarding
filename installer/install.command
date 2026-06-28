@@ -16,6 +16,76 @@ cleanup() {
 }
 trap cleanup EXIT
 
+ensure_local_bin_on_path() {
+  mkdir -p "$HOME/.local/bin"
+  case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+  esac
+
+  for profile in "$HOME/.zshrc" "$HOME/.bashrc"; do
+    if [ ! -f "$profile" ]; then
+      touch "$profile"
+    fi
+    if ! grep -q 'friend-onboarding: Claude Code local bin' "$profile" 2>/dev/null; then
+      {
+        echo ''
+        echo '# friend-onboarding: Claude Code local bin'
+        echo 'export PATH="$HOME/.local/bin:$PATH"'
+      } >> "$profile"
+    fi
+  done
+}
+
+install_bundled_claude() {
+  cache_dir="./claude-code-cache"
+  if [ ! -d "$cache_dir" ]; then
+    return 1
+  fi
+
+  os="$(uname -s)"
+  arch="$(uname -m)"
+  platform=""
+  if [ "$os" = "Darwin" ] && [ "$arch" = "arm64" ]; then
+    platform="darwin-arm64"
+  elif [ "$os" = "Darwin" ] && [ "$arch" = "x86_64" ]; then
+    platform="darwin-x64"
+  fi
+
+  if [ -z "$platform" ]; then
+    echo "      这个离线包暂不支持当前平台：$os $arch"
+    return 1
+  fi
+
+  bundle="$(find "$cache_dir" -maxdepth 1 -type f -name "anthropic-ai-claude-code-${platform}-*.tgz" | sort | tail -1)"
+  if [ -z "$bundle" ]; then
+    echo "      包内没有当前平台的 Claude Code：$platform"
+    return 1
+  fi
+
+  echo "      发现内置 Claude Code：$(basename "$bundle")"
+  tmpdir="$(mktemp -d)"
+  if ! tar -xzf "$bundle" -C "$tmpdir"; then
+    rm -rf "$tmpdir"
+    echo "      内置 Claude Code 解压失败。"
+    return 1
+  fi
+  if [ ! -f "$tmpdir/package/claude" ]; then
+    rm -rf "$tmpdir"
+    echo "      内置包格式不对：找不到 package/claude。"
+    return 1
+  fi
+
+  ensure_local_bin_on_path
+  cp "$tmpdir/package/claude" "$HOME/.local/bin/claude"
+  chmod +x "$HOME/.local/bin/claude"
+  xattr -d com.apple.quarantine "$HOME/.local/bin/claude" 2>/dev/null || true
+  rm -rf "$tmpdir"
+
+  echo "      已从内置包安装 Claude Code：$("$HOME/.local/bin/claude" --version 2>/dev/null || echo "已安装")"
+  return 0
+}
+
 echo "============================================"
 echo "   一键安装 Claude Code + DeepSeek"
 echo "============================================"
@@ -24,8 +94,13 @@ echo ""
 # --- 1. 装 Claude Code ---
 if command -v claude >/dev/null 2>&1 || [ -x "$HOME/.local/bin/claude" ]; then
   echo "[1/6] Claude Code 已安装，跳过"
+  ensure_local_bin_on_path
 else
-  echo "[1/6] 正在安装 Claude Code（约 1 分钟）..."
+  echo "[1/6] 正在安装 Claude Code..."
+  if install_bundled_claude; then
+    echo "      使用内置离线包完成安装，不需要访问 claude.ai"
+  else
+    echo "      包内没有可用离线包，改用官方在线安装（需要能访问 claude.ai）..."
   INSTALLER_TMP="$(mktemp)"
   DOWNLOAD_OK=0
   for attempt in 1 2 3; do
@@ -66,6 +141,7 @@ else
     printf "按回车键关闭..."
     read -r _
     exit 1
+  fi
   fi
 fi
 echo ""

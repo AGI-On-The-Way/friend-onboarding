@@ -4,7 +4,7 @@
 > 小富会持续打磨它——拿到新版后双击 `update.command`（Mac）或 `更新-Windows.bat`（Windows），自动更新。
 > 也可以让 Claude 帮你更新：对它说"帮我更新心法"。
 
-<!-- FRIEND_ONBOARDING_VERSION: v1.2 -->
+<!-- FRIEND_ONBOARDING_VERSION: v1.3 -->
 
 ## 关于我（← 请改成你自己的，越具体越好用）
 
@@ -65,4 +65,4 @@
 - 你卡住了，别硬扛也别假装，告诉我卡在哪、缺什么。
 
 ---
-*版本：v1.2 · 来源：小富 friend-onboarding · 更新：双击 update.command 或让 Claude 帮你*
+*版本：v1.3 · 来源：小富 friend-onboarding · 更新：双击 update.command 或让 Claude 帮你*

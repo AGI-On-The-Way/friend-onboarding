@@ -10,8 +10,9 @@
 | GitHub repo | `https://github.com/AGI-On-The-Way/friend-onboarding` |
 | SSH remote | `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git` |
 | 发布目录 | `~/Desktop/friend-onboarding-release` |
-| 当前版本 | `v1.2` |
-| 最新下载链接 | `https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip` |
+| 当前版本 | `v1.3` |
+| 在线小包链接 | `https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip` |
+| 本地离线大包 | `~/AI/workspaces/friend-onboarding/claude-deepseek-offline-installer.zip` |
 | 已有 Release | `https://github.com/AGI-On-The-Way/friend-onboarding/releases/tag/v1` |
 
 本机 `~/.ssh/config` 已有 `github-agi-on-the-way` Host，使用 `~/.ssh/id_ed25519_agi_on_the_way` 推送到 `AGI-On-The-Way` 账号。
@@ -35,6 +36,15 @@ unzip -l claude-deepseek-installer.zip
 - zip 里有 `installer/安装-Windows.bat`
 - zip 里没有 `讲师笔记.md`
 - zip 里没有任何真实 API key
+
+给没有代理的朋友必须额外生成离线大包：
+
+```bash
+bash build-offline.sh
+unzip -l claude-deepseek-offline-installer.zip | grep claude-code-cache
+```
+
+离线大包会包含 Mac arm64/x64 + Windows x64/arm64 的 Anthropic 官方 npm 原生包。`installer/claude-code-cache/` 不进 git。
 
 ## 1. 确认 GitHub 地址
 
@@ -89,13 +99,15 @@ rsync -a "$SRC/" "$OUT/" \
   --exclude ".codex" \
   --exclude ".hermes" \
   --exclude "build/__pycache__" \
+  --exclude "installer/claude-code-cache" \
+  --exclude "claude-deepseek-offline-installer.zip" \
   --exclude "installer/讲师笔记.md"
 
 cd "$OUT"
 git init
 git branch -M main
 git add .
-git commit -m "Release v1.2"
+git commit -m "Release v1.3"
 ```
 
 ## 3. 创建 GitHub 仓库
@@ -123,7 +135,7 @@ git push -u origin main
 如果只是修文案或小版本，先确保 `main` 上的 `claude-deepseek-installer.zip` 已更新；README 的主下载链接走 `raw/main`，朋友不会拿到旧包。
 
 ```bash
-VERSION=v1.2
+VERSION=v1.3
 git tag "$VERSION"
 git push origin "$VERSION"
 
@@ -136,7 +148,7 @@ gh release create "$VERSION" claude-deepseek-installer.zip \
 
 1. 打开 repo 的 Releases
 2. 点 Draft a new release
-3. Tag 填新版本号，例如 `v1.2`
+3. Tag 填新版本号，例如 `v1.3`
 4. 上传 `claude-deepseek-installer.zip`
 5. Publish release
 
@@ -153,11 +165,13 @@ curl -fsSL "https://raw.githubusercontent.com/AGI-On-The-Way/friend-onboarding/m
 
 ## 6. 给朋友的话术
 
-优先发最新版 zip 直链，不要发整个源码仓库：
+有代理/能访问 `claude.ai` 的人可以发在线小包直链，不要发整个源码仓库：
 
 ```text
 https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip
 ```
+
+没有代理的朋友发本地离线大包 `claude-deepseek-offline-installer.zip`，不要让他们下载在线小包。
 
 一句话：
 
@@ -166,7 +180,7 @@ https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-ins
 ## 7. 发新版
 
 1. 改 `installer/claude-md-template.md`
-2. 把 `FRIEND_ONBOARDING_VERSION` 改成新版本，例如从 `v1.2` 改到 `v1.3`
+2. 把 `FRIEND_ONBOARDING_VERSION` 改成新版本，例如从 `v1.3` 改到 `v1.4`
 3. `bash build.sh`
 4. rsync 到干净发布目录，提交并推 `main`
 5. 需要正式归档时再打 tag、发 Release；没有 GitHub CLI/token 时，Release 附件需要在网页上传
