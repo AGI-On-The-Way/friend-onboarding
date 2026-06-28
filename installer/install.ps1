@@ -17,17 +17,29 @@ if ((Get-Command claude -ErrorAction SilentlyContinue) -or (Test-Path $claudeExe
     Write-Host "[1/6] Claude Code 已安装，跳过"
 } else {
     Write-Host "[1/6] 正在安装 Claude Code（约 1 分钟）..."
+    $installer = $null
     try {
-        $installer = Invoke-RestMethod https://claude.ai/install.ps1
-        if ($installer -match '<!doctype|<html|app-unavailable') {
-            throw "下载到的是网页错误页，不是 Claude Code 安装脚本。"
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            Write-Host "      下载尝试 $attempt/3 ..."
+            try {
+                $installer = (Invoke-WebRequest -Uri "https://claude.ai/install.ps1" -UseBasicParsing -TimeoutSec 120).Content
+                if ($installer -match '<!doctype|<html|app-unavailable') {
+                    throw "下载到的是网页错误页，不是 Claude Code 安装脚本。"
+                }
+                break
+            } catch {
+                if ($attempt -eq 3) { throw }
+                Write-Host "      这次没下载成功，3 秒后重试..."
+                Start-Sleep -Seconds 3
+            }
         }
         $installer | Invoke-Expression
     } catch {
         Write-Host ""
         Write-Host "      Claude Code 安装包下载失败。"
         Write-Host "      常见原因：当前网络访问不了 claude.ai，或被地区/公司网络拦截。"
-        Write-Host "      处理办法：换一个能打开 https://claude.ai 的网络后，再双击本文件。"
+        Write-Host "      处理办法：换手机热点 / 换网络 / 开代理，确认浏览器能打开 https://claude.ai 后，再双击本文件。"
+        Write-Host "      可以放心重复双击：如果 Claude Code 已经装好，脚本会自动跳过下载。"
         Write-Host ""
         Read-Host "按回车键关闭"
         exit 1

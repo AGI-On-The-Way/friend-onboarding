@@ -47,6 +47,7 @@
 - DeepSeek 接 Claude Code：`ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic`（末尾不加斜杠）+ `ANTHROPIC_AUTH_TOKEN=<key>` + 模型 env，写进 settings.json 的 `env` → **不登录、不需会员**。
 - 一键脚本默认模型：`ANTHROPIC_MODEL=deepseek-v4-flash`，sonnet/haiku/subagent 都走 flash；`/model opus` 走 `deepseek-v4-pro[1m]`。
 - 安装位置跟随用户目录：Mac `~/.local/bin/claude` + `~/.claude/`；Windows `%USERPROFILE%\.local\bin\claude.exe` + `%USERPROFILE%\.claude\`。Windows 通常是 C 盘，但如果用户目录迁到其他盘，会跟随 `%USERPROFILE%`。
+- Claude Code 本体不进 zip；安装时从 `claude.ai` 官方下载。Mac/Windows 一键脚本都对官方安装脚本下载做 3 次重试；重复运行安全，已装过会跳过。
 - 心法层 = `installer/claude-md-template.md`，脚本装到 `~/.claude/CLAUDE.md`。人读版讲义 = `installer/把AI用顺-心法讲义.html`（自包含 HTML，双击浏览器打开）。
 - Windows `.ps1` 写配置用 `[System.IO.File]::WriteAllText`（避免 PS 5.1 `Set-Content -Encoding UTF8` 的 BOM 坑）。
 - Windows `.bat` 必须 CRLF 行尾（`build.sh` 自动修复）。

@@ -27,11 +27,22 @@ if command -v claude >/dev/null 2>&1 || [ -x "$HOME/.local/bin/claude" ]; then
 else
   echo "[1/6] 正在安装 Claude Code（约 1 分钟）..."
   INSTALLER_TMP="$(mktemp)"
-  if ! curl -fsSL https://claude.ai/install.sh -o "$INSTALLER_TMP"; then
+  DOWNLOAD_OK=0
+  for attempt in 1 2 3; do
+    echo "      下载尝试 ${attempt}/3 ..."
+    if curl -fL --connect-timeout 15 --max-time 120 https://claude.ai/install.sh -o "$INSTALLER_TMP"; then
+      DOWNLOAD_OK=1
+      break
+    fi
+    echo "      这次没下载成功，3 秒后重试..."
+    sleep 3
+  done
+  if [ "$DOWNLOAD_OK" -ne 1 ]; then
     echo ""
     echo "      Claude Code 安装包下载失败。"
     echo "      常见原因：当前网络访问不了 claude.ai，或被地区/公司网络拦截。"
-    echo "      处理办法：换一个能打开 https://claude.ai 的网络后，再双击本文件。"
+    echo "      处理办法：换手机热点 / 换网络 / 开代理，确认浏览器能打开 https://claude.ai 后，再双击本文件。"
+    echo "      可以放心重复双击：如果 Claude Code 已经装好，脚本会自动跳过下载。"
     echo ""
     printf "按回车键关闭..."
     read -r _
@@ -41,7 +52,8 @@ else
     echo ""
     echo "      下载到的不是 Claude Code 安装脚本，而是网页错误页。"
     echo "      常见原因：当前网络访问不了 claude.ai，或被地区/公司网络拦截。"
-    echo "      处理办法：换一个能打开 https://claude.ai 的网络后，再双击本文件。"
+    echo "      处理办法：换手机热点 / 换网络 / 开代理，确认浏览器能打开 https://claude.ai 后，再双击本文件。"
+    echo "      可以放心重复双击：如果 Claude Code 已经装好，脚本会自动跳过下载。"
     echo ""
     printf "按回车键关闭..."
     read -r _

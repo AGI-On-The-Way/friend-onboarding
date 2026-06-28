@@ -37,6 +37,7 @@ Claude Code 软件**免费**。干活的"算力"用你充值的 **DeepSeek**（�
 - **Windows 怎么打开 PowerShell？** 点左下角开始菜单，直接打 `PowerShell`，点 **Windows PowerShell**。看到窗口开头是 `PS C:\Users\...>` 就对了。
 - **默认有记忆上下文吗？** 有。安装包会放好 `CLAUDE.md`、`MEMORY.md` 和自动注入 hook；刚装好时记忆是空的，你以后对 AI 说「记住：xxx」才会写进去。
 - **默认是 Flash 还是 Pro？** 一键脚本默认日常走 **DeepSeek Flash**，便宜；输入 `/model opus` 才切到 **DeepSeek Pro**，适合难活、长文和重要判断。
+- **网络不好怎么办？** 这个包不内置 Claude Code，本体会从 `claude.ai` 官方下载。脚本会自动重试 3 次；还失败就换手机热点 / 换网络 / 开代理，确认浏览器能打开 `https://claude.ai` 后再双击。重复运行是安全的，已安装的部分会跳过。
 
 ## 这个包的灵魂：心法层
 

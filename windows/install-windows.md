@@ -31,6 +31,7 @@
 - **不会打开 PowerShell 怎么办？** 点左下角开始菜单 → 直接输入 `PowerShell` → 点 **Windows PowerShell**。看到开头是 `PS C:\Users\...>` 就对了，不要用 CMD。
 - **默认有记忆上下文吗？** 一键包会装好 `CLAUDE.md`、`MEMORY.md` 和自动注入 hook；刚安装时记忆是空的，你说「记住：xxx」之后才会写入。
 - **Flash 还是 Pro？** 一键包默认日常走 **DeepSeek Flash**；输入 `/model opus` 才切到 **DeepSeek Pro**。手动 CC Switch 路线也建议默认选 Flash，难活再换 Pro。
+- **网络不好怎么办？** 安装包不内置 Claude Code，本体会从 `claude.ai` 官方下载。脚本会自动重试 3 次；还失败就换手机热点 / 换网络 / 开代理，确认浏览器能打开 `https://claude.ai` 后再双击。重复运行是安全的，已装好的部分会跳过。
 
 ---
 
@@ -230,6 +231,7 @@ claude
 |---|---|
 | `claude is not recognized` | 关掉 PowerShell 重开；还不行打 `claude doctor` |
 | 装命令报 `'irm' 不是命令` | 你开的是 CMD 不是 PowerShell，换 PowerShell |
+| 下载 Claude Code 很慢 / 失败 | 换手机热点 / 换网络 / 开代理，确认浏览器能打开 `https://claude.ai` 后重跑；重复运行安全，已装好的会跳过 |
 | `/status` 里 base URL 还是 `api.anthropic.com` | 没切过来：① 确认 CC Switch 里 DeepSeek 已「启用」；② 关掉当前 `claude` 重开（已开的会话不会重读配置）；③ 若 CC Switch 设置里有「本地路由 / 代理 (Local Proxy)」开关，打开它再重开 |
 | 报错连不上 | 端点是否 `https://api.deepseek.com/anthropic`（末尾别加斜杠，少 `/anthropic` 最常见）；key 贴全没、充值没 |
 | 提示余额不足 / 报 402 | 去 DeepSeek 充值 |
