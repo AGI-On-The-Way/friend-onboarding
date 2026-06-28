@@ -372,6 +372,9 @@ AI 的"脑容量"（上下文）有限。一个对话里塞太多不相关的东
 普通用法每个对话都是"一次性"的，关掉就忘。<strong>记忆</strong>让 AI 跨对话记得你和进度——这是"用着顺"的发动机。
 </p>
 <p>
+这份安装包已经帮你放好了 <code>MEMORY.md</code> 和自动注入机制；刚安装时它是空的，不会凭空知道你的背景。你主动说「记住：xxx」之后，它才会把这条存进去。
+</p>
+<p>
 你<strong>唯一要做的事</strong>：碰到重要的，<strong>主动让它记</strong>。
 </p>
 <ul>
@@ -399,7 +402,7 @@ AI 的"脑容量"（上下文）有限。一个对话里塞太多不相关的东
 <h1>Part 7 · 进阶省钱（用量大了再看）</h1>
 <h2>7.1 刚开始：成本几乎不用操心</h2>
 <p>
-你们刚上手，用量很小。官方订阅（Pro ~$20/月）或各家<strong>免费额度</strong>完全够，<strong>先别为成本焦虑</strong>。
+你们刚上手，用量很小。这个安装包默认走 <strong>DeepSeek Flash</strong>，几块钱通常能试很久；难活、长文、重要判断时再输入 <code>/model opus</code> 切 <strong>DeepSeek Pro</strong>。<strong>先别为成本焦虑</strong>。
 </p>
 <hr>
 <h2>7.2 重度使用后：看"有效费率"，不看标价</h2>
@@ -414,7 +417,7 @@ AI 的"脑容量"（上下文）有限。一个对话里塞太多不相关的东
 <h2>7.3 怎么省：CC Switch + 模型分档</h2>
 <ul>
 <li><strong>CC Switch</strong>：一个图形界面，把"官方账号""便宜的第三方模型"存成一张张卡，<strong>点一下就切</strong>，不用手动改配置。</li>
-<li><strong>模型分档</strong>（呼应 Part 3.2）：日常活儿自动走便宜模型，难活儿才上顶配。</li>
+<li><strong>模型分档</strong>（呼应 Part 3.2）：一键包默认日常走 Flash，难活儿用 <code>/model opus</code> 上 Pro。</li>
 </ul>
 <hr>
 <h1>Part 8 · 上手路线图</h1>
@@ -466,7 +469,7 @@ irm https://claude.ai/install.ps1 | iex
 mkdir ~/我的工作台
 cd ~/我的工作台
 claude</code></pre>
-<blockquote>这份安装包里的 <code>install.command</code> / <code>安装-Windows.bat</code> 已经把上面的安装、DeepSeek 接入、心法和记忆系统都自动做了。这里的命令只是给想看底层原理的人。<br>任何红字报错，截图丢给 AI 或发我。</blockquote>
+<blockquote>这份安装包里的 <code>install.command</code> / <code>安装-Windows.bat</code> 已经把上面的安装、DeepSeek 接入、心法和记忆系统都自动做了。这里的命令只是给想看底层原理的人。<br>Windows 不会打开 PowerShell：点左下角开始菜单 → 输入 <code>PowerShell</code> → 点 <strong>Windows PowerShell</strong>。<br>安装位置跟随用户目录：Mac 在 <code>~/.local/bin/</code> 和 <code>~/.claude/</code>；Windows 通常在 <code>C:\Users\你的名\.local\bin\</code> 和 <code>C:\Users\你的名\.claude\</code>。<br>任何红字报错，截图丢给 AI 或发我。</blockquote>
 <hr>
 <h2>附录 B · 几个有用的小开关（记不住没关系，问 AI）</h2>
 <table>

@@ -45,7 +45,8 @@
 ## 关键技术事实
 
 - DeepSeek 接 Claude Code：`ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic`（末尾不加斜杠）+ `ANTHROPIC_AUTH_TOKEN=<key>` + 模型 env，写进 settings.json 的 `env` → **不登录、不需会员**。
-- 模型映射服务端自动：claude-opus→deepseek-v4-pro，sonnet/haiku→flash。日常默认走便宜档，`/model opus` 切强档。
+- 一键脚本默认模型：`ANTHROPIC_MODEL=deepseek-v4-flash`，sonnet/haiku/subagent 都走 flash；`/model opus` 走 `deepseek-v4-pro[1m]`。
+- 安装位置跟随用户目录：Mac `~/.local/bin/claude` + `~/.claude/`；Windows `%USERPROFILE%\.local\bin\claude.exe` + `%USERPROFILE%\.claude\`。Windows 通常是 C 盘，但如果用户目录迁到其他盘，会跟随 `%USERPROFILE%`。
 - 心法层 = `installer/claude-md-template.md`，脚本装到 `~/.claude/CLAUDE.md`。人读版讲义 = `installer/把AI用顺-心法讲义.html`（自包含 HTML，双击浏览器打开）。
 - Windows `.ps1` 写配置用 `[System.IO.File]::WriteAllText`（避免 PS 5.1 `Set-Content -Encoding UTF8` 的 BOM 坑）。
 - Windows `.bat` 必须 CRLF 行尾（`build.sh` 自动修复）。
@@ -62,7 +63,7 @@ bash build.sh                    # 生成 claude-deepseek-installer.zip
 
 当前公开仓库：`https://github.com/AGI-On-The-Way/friend-onboarding`。发布必须走 `~/Desktop/friend-onboarding-release` 干净导出目录，SSH remote 使用 `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git`，不要从 `/Users/Jerry/AI` monorepo 直接推公开 GitHub。
 
-当前 v1 下载链接：`https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip`。
+当前最新版下载链接：`https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip`。Release 用于正式归档；没有 GitHub CLI/token 时，Release 附件需要网页手动上传。
 
 ## 红线
 

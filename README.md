@@ -16,7 +16,7 @@
 ## 两种装法，挑一个
 
 **路线 A（推荐 · 最省心）—— 一键脚本**
-1. 下载最新版安装包：[`claude-deepseek-installer.zip`](https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip)。
+1. 下载最新版安装包：[`claude-deepseek-installer.zip`](https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip)。
 2. 解压安装包后，先双击根目录的 **`开始安装.html`**。
 3. 按页面指引注册 DeepSeek、拿一个 key，再双击对应脚本：**Mac 双击 `install.command`，Windows 双击 `安装-Windows.bat`**。
 4. 按提示粘贴 key → 自动装好 → 直接用。连 CC Switch 都不用装。
@@ -29,6 +29,14 @@
 ## 都不需要 Claude 会员
 
 Claude Code 软件**免费**。干活的"算力"用你充值的 **DeepSeek**（便宜，几块钱用很久），所以**不用月付 $20 订阅 Claude**。（想用 Claude 官方最强模型才需会员，见教程附录。）
+
+## 朋友最容易问的 5 个问题
+
+- **Windows 必须装 C 盘吗？** 不必须。脚本装在当前 Windows 用户目录下，通常是 `C:\Users\你的名\`；如果你的用户目录本来在 D 盘，它也会跟着去 D 盘。脚本不提供手动选安装盘，新手按默认最稳。
+- **下载/安装后文件放哪？** Claude Code 本体在 Mac `~/.local/bin/claude`，Windows `%USERPROFILE%\.local\bin\claude.exe`；配置、心法、记忆在 Mac `~/.claude/`，Windows `%USERPROFILE%\.claude\`。
+- **Windows 怎么打开 PowerShell？** 点左下角开始菜单，直接打 `PowerShell`，点 **Windows PowerShell**。看到窗口开头是 `PS C:\Users\...>` 就对了。
+- **默认有记忆上下文吗？** 有。安装包会放好 `CLAUDE.md`、`MEMORY.md` 和自动注入 hook；刚装好时记忆是空的，你以后对 AI 说「记住：xxx」才会写进去。
+- **默认是 Flash 还是 Pro？** 一键脚本默认日常走 **DeepSeek Flash**，便宜；输入 `/model opus` 才切到 **DeepSeek Pro**，适合难活、长文和重要判断。
 
 ## 这个包的灵魂：心法层
 

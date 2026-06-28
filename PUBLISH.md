@@ -10,8 +10,9 @@
 | GitHub repo | `https://github.com/AGI-On-The-Way/friend-onboarding` |
 | SSH remote | `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git` |
 | 发布目录 | `~/Desktop/friend-onboarding-release` |
-| 当前版本 | `v1` |
-| 当前下载链接 | `https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip` |
+| 当前版本 | `v1.1` |
+| 最新下载链接 | `https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip` |
+| 已有 Release | `https://github.com/AGI-On-The-Way/friend-onboarding/releases/tag/v1` |
 
 本机 `~/.ssh/config` 已有 `github-agi-on-the-way` Host，使用 `~/.ssh/id_ed25519_agi_on_the_way` 推送到 `AGI-On-The-Way` 账号。
 
@@ -94,7 +95,7 @@ cd "$OUT"
 git init
 git branch -M main
 git add .
-git commit -m "Release v1"
+git commit -m "Release v1.1"
 ```
 
 ## 3. 创建 GitHub 仓库
@@ -119,12 +120,15 @@ git push -u origin main
 
 ## 4. 创建 Release
 
-```bash
-git tag v1
-git push origin v1
+如果只是修文案或小版本，先确保 `main` 上的 `claude-deepseek-installer.zip` 已更新；README 的主下载链接走 `raw/main`，朋友不会拿到旧包。
 
-gh release create v1 claude-deepseek-installer.zip \
-  --title "friend-onboarding v1" \
+```bash
+VERSION=v1.1
+git tag "$VERSION"
+git push origin "$VERSION"
+
+gh release create "$VERSION" claude-deepseek-installer.zip \
+  --title "friend-onboarding $VERSION" \
   --notes "Claude Code + DeepSeek 一键上手包：安装脚本、心法层、自动更新、记忆索引和 /progress 接力。"
 ```
 
@@ -132,7 +136,7 @@ gh release create v1 claude-deepseek-installer.zip \
 
 1. 打开 repo 的 Releases
 2. 点 Draft a new release
-3. Tag 填 `v1`
+3. Tag 填新版本号，例如 `v1.1`
 4. 上传 `claude-deepseek-installer.zip`
 5. Publish release
 
@@ -149,7 +153,11 @@ curl -fsSL "https://raw.githubusercontent.com/AGI-On-The-Way/friend-onboarding/m
 
 ## 6. 给朋友的话术
 
-只发 Release 页面里的 `claude-deepseek-installer.zip`，不要发整个源码仓库。
+优先发最新版 zip 直链，不要发整个源码仓库：
+
+```text
+https://github.com/AGI-On-The-Way/friend-onboarding/raw/main/claude-deepseek-installer.zip
+```
 
 一句话：
 
@@ -158,8 +166,9 @@ curl -fsSL "https://raw.githubusercontent.com/AGI-On-The-Way/friend-onboarding/m
 ## 7. 发新版
 
 1. 改 `installer/claude-md-template.md`
-2. 把 `FRIEND_ONBOARDING_VERSION` 从 `v1` 改到 `v1.1` 这类新版本
+2. 把 `FRIEND_ONBOARDING_VERSION` 改成新版本，例如从 `v1.1` 改到 `v1.2`
 3. `bash build.sh`
-4. 在干净发布目录提交、打 tag、发 Release
+4. rsync 到干净发布目录，提交并推 `main`
+5. 需要正式归档时再打 tag、发 Release；没有 GitHub CLI/token 时，Release 附件需要在网页上传
 
 朋友下次打开 Claude Code 时，会看到更新提醒；他说“帮我更新心法”后，Claude 会运行本机 `~/.claude/update.command` 或 `~/.claude/update.ps1`。

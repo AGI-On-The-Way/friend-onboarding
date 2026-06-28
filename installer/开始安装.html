@@ -31,6 +31,9 @@ h1 { font-size: 1.6em; text-align: center; margin-bottom: 8px; }
   border-radius: 6px; font-weight: 600; font-size: .95em; letter-spacing: .5px; }
 .unknown { background: #fff8e1; }
 .note { margin-top: 20px; padding: 12px 16px; background: #fff8e1; border-radius: 8px; font-size: .88em; color: #8a6d14; }
+.faq { margin-top: 16px; padding: 14px 16px; background: #f5f7fa; border-radius: 8px; font-size: .88em; color: #333; }
+.faq ul { margin: 8px 0 0 18px; padding: 0; }
+.faq li { margin: 6px 0; }
 .footer { text-align: center; color: #aaa; font-size: .82em; margin-top: 20px; }
 </style>
 </head>
@@ -62,7 +65,10 @@ h1 { font-size: 1.6em; text-align: center; margin-bottom: 8px; }
 
 <div class="step">
   <span class="num">3</span><span class="title">粘贴 key，等它跑完</span>
-  <div class="desc">看到 <strong>"全部搞定"</strong> 就成功了。关掉窗口，重新打开终端/PowerShell，输入 <code>claude</code> 回车。</div>
+  <div class="desc">
+    看到 <strong>"全部搞定"</strong> 就成功了。关掉窗口，重新打开终端/PowerShell，输入 <code>claude</code> 回车。<br>
+    Windows 不会开 PowerShell：点左下角开始菜单 → 输入 <strong>PowerShell</strong> → 点 <strong>Windows PowerShell</strong>。
+  </div>
 </div>
 
 <div class="step">
@@ -70,13 +76,23 @@ h1 { font-size: 1.6em; text-align: center; margin-bottom: 8px; }
   <div class="desc">
     进去后打 <code>/status</code>，看到 <code>api.deepseek.com/anthropic</code> 就接上了。<br>
     然后打开 <code>~/.claude/CLAUDE.md</code>（Mac）或 <code>C:\Users\你的名\.claude\CLAUDE.md</code>（Win），把「关于我」改成你自己的。<br>
+    默认日常模型是 <strong>DeepSeek Flash</strong>；难活/长文可输入 <code>/model opus</code> 切到 <strong>DeepSeek Pro</strong>。<br>
     🎓 使用教程：双击 <strong>快速上手-3分钟.html</strong> 和 <strong>把AI用顺-心法讲义.html</strong>。
   </div>
 </div>
 
 <div class="note">
-  ⚠️ <strong>安装前确认</strong>：Claude Code 会装到系统盘用户目录下，占用约 500MB–1GB。<br>
-  Windows 如果 C 盘快满了先清理一下。装完总共不到 2GB。
+  ⚠️ <strong>安装前确认</strong>：这个一键包会装到当前用户目录，不让你手动选盘。<br>
+  Windows 通常是 <code>C:\Users\你的名\</code>；如果你的 Windows 用户目录本来在 D 盘，就会跟着在 D 盘。普通用户不用管，C 盘剩 2GB 以上更稳。
+</div>
+
+<div class="faq">
+  <strong>装完电脑里会多什么？</strong>
+  <ul>
+    <li>Claude Code 本体：Mac <code>~/.local/bin/claude</code>；Windows <code>%USERPROFILE%\.local\bin\claude.exe</code>。</li>
+    <li>配置和心法：<code>~/.claude/</code> 或 <code>C:\Users\你的名\.claude\</code>。</li>
+    <li>记忆上下文：默认装好 <code>MEMORY.md</code> 和自动注入 hook，但一开始是空的；以后你说「记住：xxx」才会越来越懂你。</li>
+  </ul>
 </div>
 
 <div class="footer">

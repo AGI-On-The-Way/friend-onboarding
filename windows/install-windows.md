@@ -24,6 +24,16 @@
 
 ---
 
+## 先把几个常见问题说清楚
+
+- **Windows 必须装在 C 盘吗？** 不必须。命令行版默认装在当前用户目录，通常是 `C:\Users\你的名\`；如果你的 Windows 用户目录本来在 D 盘，它会跟随 `%USERPROFILE%` 到 D 盘。教程不建议新手手动改安装盘。
+- **下载安装到哪里？** Claude Code 本体在 `%USERPROFILE%\.local\bin\claude.exe`；配置、心法、记忆在 `%USERPROFILE%\.claude\`。
+- **不会打开 PowerShell 怎么办？** 点左下角开始菜单 → 直接输入 `PowerShell` → 点 **Windows PowerShell**。看到开头是 `PS C:\Users\...>` 就对了，不要用 CMD。
+- **默认有记忆上下文吗？** 一键包会装好 `CLAUDE.md`、`MEMORY.md` 和自动注入 hook；刚安装时记忆是空的，你说「记住：xxx」之后才会写入。
+- **Flash 还是 Pro？** 一键包默认日常走 **DeepSeek Flash**；输入 `/model opus` 才切到 **DeepSeek Pro**。手动 CC Switch 路线也建议默认选 Flash，难活再换 Pro。
+
+---
+
 # 阶段一：装好 Claude Code（软件本体，免费）
 
 ## A. 命令行版（推荐，能接 DeepSeek 省钱）
@@ -32,6 +42,7 @@
 
 - 点屏幕左下角**开始菜单** → 直接键盘打 `PowerShell` → 点出现的 **Windows PowerShell**。
 - 认准：窗口里提示符是 **`PS C:\Users\你的名字>`**，开头有 **`PS`** 才对。
+- 如果你走一键安装包，双击 `安装-Windows.bat` 会自动弹出 PowerShell；以后要手动启动 Claude Code 时，再按这里的方法打开 PowerShell。
 
 > 🖼️【截图1】PowerShell 窗口，提示符显示 `PS C:\Users\...>`
 > 来源：本地待补（你装的时候顺手截一张）
@@ -161,7 +172,7 @@ https://api.deepseek.com/anthropic
   CC Switch 里若有 DeepSeek 预设，选预设后**确认**端点是上面这个；没有预设就选「自定义供应商」手动填。
 
 - 「API Key」**粘贴你阶段二存的那串 `sk-...`**。
-- 模型名：点输入框旁的 **「获取模型」**（下载图标）自动拉取，或填 `deepseek-v4-pro`。
+- 模型名：点输入框旁的 **「获取模型」**（下载图标）自动拉取；推荐默认选 `deepseek-v4-flash`（便宜、够日常用）。遇到难活/长文/重要判断，再换 `deepseek-v4-pro`；如果列表里有 `deepseek-v4-pro[1m]`，长文可选它。
 - 点 **「添加」**。
 
 > 🖼️【截图9】CC Switch 添加 DeepSeek 供应商的表单（端点已改为 /anthropic）
@@ -204,7 +215,7 @@ claude
 /status
 ```
 
-看 **base URL 是不是 `https://api.deepseek.com/anthropic`**、模型是不是 deepseek 系列。是 → 成功接上了。
+看 **base URL 是不是 `https://api.deepseek.com/anthropic`**、模型是不是 deepseek 系列。是 → 成功接上了。若你用一键包安装，默认模型应是 `deepseek-v4-flash`；输入 `/model opus` 会切到 Pro 档。
 （若 base URL 还是官方 `api.anthropic.com` → 见下方故障表。）
 
 ### 3. 随便聊一句

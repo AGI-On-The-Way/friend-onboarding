@@ -51,7 +51,15 @@ em { color: #555; }
 <p>
 分两段：<strong>第一段拿 key</strong>（一次性，约 5–10 分钟，因为要实名审核）；<strong>第二段双击装好</strong>（3 分钟）。
 </p>
-<blockquote>⚠️ <strong>装之前看一眼</strong>：Claude Code 会装到系统盘（Mac 默认 /Users/你的名，Windows 默认 C:\Users\你的名），占用约 <strong>500MB–1GB</strong>。Windows 如果 C 盘快满了，先清理一下腾点空间。</blockquote>
+<blockquote>⚠️ <strong>装之前看一眼</strong>：这个一键包会装到<strong>当前用户目录</strong>，不让你手动选盘。Mac 通常是 <code>/Users/你的名/</code>；Windows 通常是 <code>C:\Users\你的名\</code>。如果你的 Windows 用户目录本来在 D 盘，它就会跟着在 D 盘；普通用户不用管，C 盘剩 <strong>2GB 以上</strong> 更稳。</blockquote>
+<h2>先回答几个常见问题</h2>
+<ul>
+<li><strong>Windows 必须装 C 盘吗？</strong> 不是“必须 C 盘”，而是默认跟着你的 Windows 用户目录走。大多数人的用户目录在 <code>C:\Users\你的名\</code>，所以看起来像装在 C 盘。这个一键包不提供手动选择 D 盘。</li>
+<li><strong>下载/安装后文件放哪？</strong> Claude Code 本体在 <code>~/.local/bin/claude</code>（Mac）或 <code>%USERPROFILE%\.local\bin\claude.exe</code>（Windows）；配置、心法、记忆在 <code>~/.claude/</code> 或 <code>C:\Users\你的名\.claude\</code>。</li>
+<li><strong>不会打开 PowerShell 怎么办？</strong> Windows 点左下角开始菜单 → 直接打 <code>PowerShell</code> → 点 <strong>Windows PowerShell</strong>。看到窗口开头有 <code>PS C:\Users\...&gt;</code> 就对了。</li>
+<li><strong>默认有记忆上下文吗？</strong> 有。安装包会放好 <code>CLAUDE.md</code> 心法、<code>MEMORY.md</code> 记忆索引和自动注入 hook。但一开始记忆是空的；以后你对 AI 说「记住：xxx」，它才会写进记忆。</li>
+<li><strong>默认是 Flash 还是 Pro？</strong> 默认日常走 <strong>DeepSeek Flash</strong>（便宜）。你输入 <code>/model opus</code> 才切到 <strong>DeepSeek Pro</strong>（更强，适合难活/长文）。</li>
+</ul>
 <hr>
 <h2>第一段：拿一个 DeepSeek Key（一次性）</h2>
 <ol>
@@ -89,11 +97,15 @@ em { color: #555; }
 <li>等它跑完，看到 <strong>"全部搞定"</strong>。</li>
 <li>关掉窗口，重新打开 PowerShell，输入 <code>claude</code> 回车 → 能聊就成了。</li>
 </ol>
-<blockquote>💡 装在哪：Claude Code 本体 → <code>C:\Users\你的名\.local\bin\</code>，配置文件 → <code>C:\Users\你的名\.claude\</code>。都在用户目录下，不动其他盘。</blockquote>
+<ul>
+<li>不会打开 PowerShell：点左下角开始菜单 → 输入 <code>PowerShell</code> → 点 <strong>Windows PowerShell</strong>。</li>
+</ul>
+<blockquote>💡 装在哪：Claude Code 本体 → <code>%USERPROFILE%\.local\bin\claude.exe</code>，配置文件 → <code>%USERPROFILE%\.claude\</code>。多数电脑的 <code>%USERPROFILE%</code> 是 <code>C:\Users\你的名</code>。</blockquote>
 <hr>
 <h2>验证 &amp; 日常</h2>
 <ul>
 <li>进去打 <code>/status</code>，base URL 是 <code>api.deepseek.com/anthropic</code> = 成功。</li>
+<li><code>/status</code> 里默认模型是 <code>deepseek-v4-flash</code> = 日常便宜档；输入 <code>/model opus</code> 会切到 <code>deepseek-v4-pro[1m]</code> = 难活强档。</li>
 <li>日常<strong>直接说人话</strong>让它干活（"把这份 PDF 翻译成中文""帮我写封请假邮件"）。</li>
 <li>想用<strong>最强模型</strong>（难活 / 写长文）：打 <code>/model opus</code>；日常用默认就行（便宜）。</li>
 <li>打开 <code>~/.claude/CLAUDE.md</code>，把「关于我」改成你自己的情况——AI 会更懂你。</li>
