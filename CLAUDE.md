@@ -55,11 +55,14 @@
 
 ```bash
 bash build.sh                    # 生成 claude-deepseek-installer.zip
-git tag v1.x && git push --tags  # 发布 → 朋友自动感知
 ```
 
 `build.sh` 做：清理 → md→html 转换 → CRLF 修复 → 校验 → 打包。
 排除：`.DS_Store`、`讲师笔记.md`。
+
+当前公开仓库：`https://github.com/AGI-On-The-Way/friend-onboarding`。发布必须走 `~/Desktop/friend-onboarding-release` 干净导出目录，SSH remote 使用 `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git`，不要从 `/Users/Jerry/AI` monorepo 直接推公开 GitHub。
+
+当前 v1 下载链接：`https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip`。
 
 ## 红线
 
@@ -71,5 +74,4 @@ git tag v1.x && git push --tags  # 发布 → 朋友自动感知
 
 - 私密图 3 张（DeepSeek 实名/创建 key/充值，用户自截）+ 本地图 2 张（脚本运行画面，首装时截）。
 - Windows 脚本端到端真机实测（Mac 无 PowerShell；逻辑与 Mac 版同构 + 已修 BOM + CRLF + PS hooks）。
-- GitHub repo 创建 + 首次 Release。发布前必须按 `PUBLISH.md` 确认 GitHub owner/repo。
 - Windows 脚本端到端真机实测通过后，才能给非技术朋友大规模分发。

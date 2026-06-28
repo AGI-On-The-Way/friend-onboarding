@@ -16,10 +16,11 @@
 ## 两种装法，挑一个
 
 **路线 A（推荐 · 最省心）—— 一键脚本**
-1. 解压安装包后，先双击根目录的 **`开始安装.html`**。
-2. 按页面指引注册 DeepSeek、拿一个 key，再双击对应脚本：**Mac 双击 `install.command`，Windows 双击 `安装-Windows.bat`**。
-3. 按提示粘贴 key → 自动装好 → 直接用。连 CC Switch 都不用装。
-4. 装好后 Claude Code **每次启动自动检查**小富有没有出新版心法，有就提醒你。
+1. 下载最新版安装包：[`claude-deepseek-installer.zip`](https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip)。
+2. 解压安装包后，先双击根目录的 **`开始安装.html`**。
+3. 按页面指引注册 DeepSeek、拿一个 key，再双击对应脚本：**Mac 双击 `install.command`，Windows 双击 `安装-Windows.bat`**。
+4. 按提示粘贴 key → 自动装好 → 直接用。连 CC Switch 都不用装。
+5. 装好后 Claude Code **每次启动自动检查**小富有没有出新版心法，有就提醒你。
 
 **路线 B（想自己一步步来）—— 跟图文教程手动装**
 - Windows 看 `windows/install-windows.md`，Mac 看 `mac/install-mac.md`。
@@ -69,8 +70,10 @@ friend-onboarding/
 ```bash
 # 改完心法后
 bash build.sh           # 生成新版 zip（含 html）
-git add . && git commit -m "心法 v1.x: xxx"
-git tag v1.x && git push --tags
+rsync -a ./ ~/Desktop/friend-onboarding-release/ --exclude .git --exclude .claude --exclude .hermes
+cd ~/Desktop/friend-onboarding-release
+git add . && git commit -m "Release v1.x"
+git tag v1.x && git push && git push origin v1.x
 # 朋友下次打开 Claude Code → 自动感知 → 一键更新
 ```
 

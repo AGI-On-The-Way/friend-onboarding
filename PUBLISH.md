@@ -3,6 +3,18 @@
 > 目标：把本项目发布成一个独立 GitHub repo + 一个可下载的 `claude-deepseek-installer.zip`。  
 > 重要：当前目录在 `~/AI` monorepo 里，**不要直接从 `/Users/Jerry/AI` 推公开仓库**。
 
+## 当前发布信息
+
+| 项 | 值 |
+|---|---|
+| GitHub repo | `https://github.com/AGI-On-The-Way/friend-onboarding` |
+| SSH remote | `git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git` |
+| 发布目录 | `~/Desktop/friend-onboarding-release` |
+| 当前版本 | `v1` |
+| 当前下载链接 | `https://github.com/AGI-On-The-Way/friend-onboarding/releases/download/v1/claude-deepseek-installer.zip` |
+
+本机 `~/.ssh/config` 已有 `github-agi-on-the-way` Host，使用 `~/.ssh/id_ed25519_agi_on_the_way` 推送到 `AGI-On-The-Way` 账号。
+
 ## 0. 发布前检查
 
 在 `friend-onboarding` 目录执行：
@@ -28,7 +40,7 @@ unzip -l claude-deepseek-installer.zip
 决定公开仓库地址，例如：
 
 ```text
-https://github.com/<你的GitHub用户名>/friend-onboarding
+https://github.com/AGI-On-The-Way/friend-onboarding
 ```
 
 然后把下面 4 个文件里的 owner/repo 改成真实值：
@@ -41,7 +53,7 @@ https://github.com/<你的GitHub用户名>/friend-onboarding
 要改的变量：
 
 ```bash
-GITHUB_USER="<你的GitHub用户名>"
+GITHUB_USER="AGI-On-The-Way"
 REPO="friend-onboarding"
 BRANCH="main"
 ```
@@ -49,7 +61,7 @@ BRANCH="main"
 PowerShell 版对应：
 
 ```powershell
-$githubUser = "<你的GitHub用户名>"
+$githubUser = "AGI-On-The-Way"
 $repo = "friend-onboarding"
 $branch = "main"
 ```
@@ -91,7 +103,7 @@ git commit -m "Release v1"
 
 ```bash
 gh auth status
-gh repo create <你的GitHub用户名>/friend-onboarding \
+gh repo create AGI-On-The-Way/friend-onboarding \
   --public \
   --source=. \
   --remote=origin \
@@ -101,7 +113,7 @@ gh repo create <你的GitHub用户名>/friend-onboarding \
 如果不用 GitHub CLI，就在 GitHub 网页手动创建空仓库，然后：
 
 ```bash
-git remote add origin git@github.com:<你的GitHub用户名>/friend-onboarding.git
+git remote add origin git@github-agi-on-the-way:AGI-On-The-Way/friend-onboarding.git
 git push -u origin main
 ```
 
@@ -129,7 +141,7 @@ gh release create v1 claude-deepseek-installer.zip \
 发布后确认 raw URL 可访问：
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/<你的GitHub用户名>/friend-onboarding/main/installer/claude-md-template.md" \
+curl -fsSL "https://raw.githubusercontent.com/AGI-On-The-Way/friend-onboarding/main/installer/claude-md-template.md" \
   | grep FRIEND_ONBOARDING_VERSION
 ```
 
